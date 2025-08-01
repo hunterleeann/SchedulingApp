@@ -1,4 +1,18 @@
 const { disconnect } = require("process");
-const { prisma } = require("./common");
+const { prisma } = require("./common"); 
 
-module.exports = {};
+const createNewUser = async (first_name, last_name, email) => {
+    const response = await prisma.User.create({ //create user with data from input 
+      data: {
+        first_name,
+        last_name, 
+        email,
+      },
+    });
+    return response;
+  };
+ 
+
+
+
+module.exports = {createNewUser, };
